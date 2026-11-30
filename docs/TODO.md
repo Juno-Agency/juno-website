@@ -347,7 +347,7 @@ Branche `style/pages-unslop`, partie de `style/landing-unslop` (elle a besoin de
 - [x] Transitions sur `var(--ease)`
 
 ### Lot 3 — pages légales
-- [ ] `.lnav` en casse normale, mono 13 px
+- [x] `.lnav` en casse normale, mono 13 px
 
 ### Lot 4 — `/projet` (page de conversion, la plus lourde)
 - [ ] Libellés `qsec`, `rg-h`, `redit`, bouton aperçu : casse normale

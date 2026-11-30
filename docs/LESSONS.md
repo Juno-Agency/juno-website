@@ -230,3 +230,17 @@ Tout élément qui porte l'identité du site (grille, drapeaux, mot-logo, textur
 proportions d'un bloc phare) se propose **un par un**, nommé dans la question, avec
 l'option de le garder. Pour un redimensionnement, proposer une valeur
 intermédiaire plutôt que de passer directement d'un extrême à l'autre.
+
+## GitHub Actions — une PR ouverte en conflit ne déclenche aucun workflow `pull_request`
+
+**2026-11-30 — PR #11, notification Discord manquante.** La PR a été ouverte alors
+que `main` avait avancé (conflit sur `docs/TODO.md`). Aucune exécution de
+`discord-pr.yml` n'existait : GitHub ne lance pas les workflows `pull_request`
+tant qu'il ne peut pas calculer le commit de fusion. L'événement `opened` est
+perdu sans erreur, et la résolution du conflit ne le rattrape pas (c'est un
+`synchronize`, que le workflow n'écoute pas).
+
+**Règle** — avant `gh pr create`, `git fetch` puis fusionner `origin/main` dans la
+branche et vérifier qu'il n'y a pas de conflit. Une PR déjà ouverte en conflit
+se rattrape en la fermant puis en la rouvrant, mais **chaque** étape notifie :
+Discord reçoit « PR fermée sans merge » puis « PR rouverte ». Prévenir avant.

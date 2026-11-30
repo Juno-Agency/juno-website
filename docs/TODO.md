@@ -341,10 +341,10 @@ Branche `style/pages-unslop`, partie de `style/landing-unslop` (elle a besoin de
 - [x] Squelette de chargement : pulsation **conservée** (c'est un état de chargement, pas un ornement)
 
 ### Lot 2 — `/realisations`
-- [ ] `.kicker` (tirets conservés), `.link` et libellés du carrousel / de la fiche en casse normale
-- [ ] Halo `.glow` derrière la carte de face retiré (même traitement que la démo du hero)
-- [ ] Survol des cartes : changement de surface, plus de translateY(-6 px)
-- [ ] Transitions sur `var(--ease)`
+- [x] `.kicker` (tirets conservés), `.link` et libellés du carrousel / de la fiche en casse normale
+- [x] Halo `.glow` derrière la carte de face retiré (même traitement que la démo du hero)
+- [x] Survol des cartes : changement de surface, plus de translateY(-6 px)
+- [x] Transitions sur `var(--ease)`
 
 ### Lot 3 — pages légales
 - [ ] `.lnav` en casse normale, mono 13 px

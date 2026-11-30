@@ -309,7 +309,7 @@ sections conservés. Marquee : défilement conservé (choix de Noah).
   creux, à la taille de la navbar (32 px, 28 px sous 460 px).
 - Garde-fou : `a11y.spec.ts` échoue si un emplacement réécrit le logo à la main.
 
-## Pages — passe unslop alignée sur la landing (2026-11-30) — PLAN
+## Pages — passe unslop alignée sur la landing (2026-11-30)
 
 Référence : la passe de la landing (PR #11). Mêmes règles, mêmes tokens :
 `--ease`, `.eyebrow` (mono 13 px, casse normale), rayon 4 px, pas de point final
@@ -350,13 +350,13 @@ Branche `style/pages-unslop`, partie de `style/landing-unslop` (elle a besoin de
 - [x] `.lnav` en casse normale, mono 13 px
 
 ### Lot 4 — `/projet` (page de conversion, la plus lourde)
-- [ ] Libellés `qsec`, `rg-h`, `redit`, bouton aperçu : casse normale
-- [ ] Barre de progression : reflet en boucle et lueur retirés, le remplissage reste animé
-- [ ] Bouton aperçu « mis à jour » : pastille fixe au lieu de deux pulsations infinies
-- [ ] Étape active du rail : plus de pulsation, état marqué par le contraste
-- [ ] Bouton « Continuer » : reflet au survol retiré, `scale(0.98)` à l'appui comme `.btn`
-- [ ] 2 lévitations au survol → changement de surface ; `transition: all` → propriétés nommées
-- [ ] Squelette de maquette : reflet de chargement **conservé**
+- [x] Libellés `qsec`, `rg-h`, `redit`, bouton aperçu : casse normale
+- [x] Barre de progression : reflet en boucle et lueur retirés, le remplissage reste animé
+- [x] Bouton aperçu « mis à jour » : pastille fixe au lieu de deux pulsations infinies
+- [x] Étape active du rail : plus de pulsation, état marqué par le contraste
+- [x] Bouton « Continuer » : reflet au survol retiré, `scale(0.98)` à l'appui comme `.btn`
+- [x] 2 lévitations au survol → changement de surface ; `transition: all` → propriétés nommées
+- [x] Squelette de maquette : reflet de chargement **conservé**
 
 ### Éléments d'identité — tranchés par Noah (2026-11-30)
 - Grille d'architecte carrée derrière `/projet` : **gardée**
@@ -365,6 +365,22 @@ Branche `style/pages-unslop`, partie de `style/landing-unslop` (elle a besoin de
 - Périmètre : **pages publiques seulement**, login et back-office hors passe
 
 ### Vérification (par lot)
-- [ ] Captures avant / après en 1440 et 390 px, sans scroll horizontal
-- [ ] `npm test` et `ng build` verts, budgets respectés
+- [x] Captures avant / après en 1440 et 390 px, sans scroll horizontal (API simulée pour `/tarifs` et `/realisations`)
+- [x] `ng test` (68 verts) et `ng build` OK, aucun budget dépassé
 - [ ] Avant / après Linky mis à jour si Noah le souhaite
+
+### Review
+
+- 4 commits, un par page. Aucun élément d'identité retiré : grille de `/projet`,
+  tirets du kicker, onde de la coche, chiffre géant en creux des questions,
+  carrousel 3D et sélecteurs en pilule (période, langue) restent.
+- Hors plan, même règle appliquée : la pastille « JUNO dessine en direct » de
+  `/projet` ne pulse plus (boucle décorative) ; le texte écrit maintenant
+  « JUNO » en capitales dans la source, la casse ne venait que du CSS.
+- Gardés volontairement : pulsation et reflet des squelettes de chargement,
+  secousse sur erreur, onde ponctuelle du bouton aperçu, flou du fond de la
+  fiche projet (c'est une modale), maquette client de `/projet` (capitales et
+  tailles de 8,5 px : elles imitent le site du client, pas l'interface JUNO).
+- Puces de `/projet` passées à 4 px comme celles de la démo du hero.
+- Le doublon de `.doc` vu sur la page légale venait du rechargement à chaud du
+  serveur de dev (HMR) ; le HTML prérendu n'en a qu'une.

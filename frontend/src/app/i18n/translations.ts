@@ -289,7 +289,7 @@ export const TRANSLATIONS: Record<Exclude<Lang, 'fr'>, Record<string, string>> =
 
     /* ---- intake · live preview ---- */
     'Votre maquette se prépare…': 'Your mockup is on its way…',
-    'Juno dessine en direct': 'Juno drawing live',
+    'JUNO dessine en direct': 'JUNO drawing live',
     Découvrir: 'Discover',
     'Vos couleurs': 'Your colours',
     'Un aperçu indicatif — la vraie maquette, on la dessine à la main après votre brief.':
@@ -748,7 +748,7 @@ export const TRANSLATIONS: Record<Exclude<Lang, 'fr'>, Record<string, string>> =
 
     /* ---- intake · live preview ---- */
     'Votre maquette se prépare…': 'Ihr Entwurf entsteht…',
-    'Juno dessine en direct': 'Juno gestaltet live',
+    'JUNO dessine en direct': 'JUNO gestaltet live',
     Découvrir: 'Entdecken',
     'Vos couleurs': 'Ihre Farben',
     'Un aperçu indicatif — la vraie maquette, on la dessine à la main après votre brief.':

@@ -9,7 +9,7 @@ interface Step {
   fast?: string;
 }
 
-/** "La méthode" — 4 steps, connecting line draws + nodes pop on scroll-in. */
+/** "La méthode" — 4 steps; the top rule draws in on scroll-in. */
 @Component({
   selector: 'app-methode',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -20,7 +20,7 @@ interface Step {
 export class MethodeComponent {
   protected readonly tr = inject(I18nService).tr;
   protected readonly h2Text =
-    'Quatre étapes. Vous gardez la main <em class="acc">à chaque fois</em>.';
+    'Quatre étapes. Vous gardez la main à chaque fois';
   protected readonly steps: Step[] = [
     { n: '01', title: 'Vous décrivez', text: 'En quelques phrases, votre activité et ce que vous voulez. Pas de jargon.' },
     { n: '02', title: 'Juno vous dessine', text: 'Un premier rendu sur-mesure, prêt à regarder.', fast: 'En quelques minutes' },

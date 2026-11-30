@@ -19,23 +19,20 @@
 }
 .mq-track span {
   font-family: var(--serif);
-  font-size: clamp(26px, 3vw, 46px);
+  font-size: clamp(26px, 3vw, 44px);
   font-weight: 800;
-  text-transform: uppercase;
   letter-spacing: -0.02em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(252, 252, 251, 0.55);
-  text-stroke: 1px rgba(252, 252, 251, 0.55);
-  padding: 0 26px;
+  color: var(--faint);
+  padding: 0 24px;
   display: inline-flex;
   align-items: center;
-  gap: 26px;
+  gap: 48px;
 }
 .mq-track span::after {
   content: "";
   width: 8px;
   height: 8px;
-  background: var(--muted);
+  background: var(--faint);
   transform: rotate(45deg);
   border-radius: 1px;
 }

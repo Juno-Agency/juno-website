@@ -14,14 +14,7 @@
       {{ tr('Vous le décrivez. On vous le dessine. Vous validez — on développe et on met en ligne. Sans prise de tête.') }}
     </p>
     <div class="cta-row r d4" [class.in]="heroIn()">
-      <a
-        #magBtn
-        routerLink="/projet"
-        class="btn btn-primary btn-lg"
-        [style.transform]="magnet()"
-        (pointermove)="onMagnet($event, magBtn)"
-        (pointerleave)="resetMagnet()"
-      >
+      <a routerLink="/projet" class="btn btn-primary btn-lg">
         <span class="lab">{{ tr('Décrivez votre projet') }}</span> <span class="arr">→</span>
       </a>
       <a class="btn btn-ghost btn-lg" href="#methode"><span class="lab">{{ tr('Comment ça marche') }}</span></a>
@@ -32,14 +25,8 @@
     </div>
   </div>
 
-  <div
-    #atelier
-    class="atelier"
-    (pointermove)="onParallax($event, atelier)"
-    (pointerleave)="resetParallax()"
-  >
-    <div class="glow" aria-hidden="true"></div>
-    <div class="chatw" [style.transform]="parallax()">
+  <div class="atelier">
+    <div class="chatw">
       <div class="cw-head">
         <juno-mascot />
         <div class="cw-who">

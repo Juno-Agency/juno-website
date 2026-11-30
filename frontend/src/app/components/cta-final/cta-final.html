@@ -1,8 +1,10 @@
 <section class="cta" id="cta">
-  <span class="kicker r" appReveal>{{ tr('Prêt à commencer ?') }}</span>
-  <h2 class="big r d1" appReveal>
+  <!-- "JUN" drawn hollow, the mascot standing in for the O. Screen readers
+       get the whole word from the hidden span. -->
+  <h2 class="big r" appReveal>
+    <span class="word" aria-hidden="true">JUN</span>
     <juno-mascot />
-    <span class="word">JUN<span class="dot">O</span></span>
+    <span class="sr-only">JUNO</span>
   </h2>
   <p class="sub r d2" appReveal>{{ tr('Prêt à voir votre site avant même de le commander ?') }}</p>
   <a routerLink="/projet" class="btn btn-primary btn-lg r d2" appReveal>

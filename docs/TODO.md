@@ -185,3 +185,42 @@ statut, pas de lien avec les leads.
 - Le « back-office » du ticket, c'est la page de connexion : les pages connectées avaient déjà leur `<main>`.
 - Hors périmètre : la règle axe `region` (hors score Lighthouse) signale la section CTA de fin
   de page, qui reste hors `<main>` sur la landing et `/realisations`.
+
+## Landing — passe unslop, mode polish (2026-11-26)
+
+Direction : le contour creux devient la signature, réservé au mot « dessiné »
+(trait = esquisse, plein = construit). Palette, polices, graisse 800 et ordre des
+sections conservés. Marquee : défilement conservé (choix de Noah).
+
+- [x] Couleur : halo qui respire, grille du hero, voile clair de la vignette, reflet du bouton
+- [x] Icônes : drapeaux emoji du sélecteur de langue
+- [x] Copy : points finaux des titres, kicker du CTA redondant
+- [x] Type : contour retiré partout sauf « dessiné » ; libellés en capitales espacées → casse normale
+- [x] Layout : fenêtre de chat sans bande vide ; ticks sous les boutons
+- [x] Détails : rayons cohérents (contrôles 8, pilules supprimées)
+- [x] Motion : bouton magnétique, parallaxe, flottement, halo des chips, survol en translateY, titre mot à mot
+- [x] Vérifier : tests verts, build, page avant/après en local
+
+### Review
+
+- 62 tests verts, build OK, pas de scroll horizontal à 390 px. Captures et page
+  avant/après dans `.claude/screenshots/playwright/unslop-*`.
+- Contour de « dessiné » : `paint-order: stroke fill` + remplissage `--bg` masque
+  les contours superposés de la police variable (traits parasites dans le « e »).
+  Ne marche que sur un fond uni `--bg`.
+- Bug préexistant corrigé : dans la démo, la carte maquette (`overflow: hidden`)
+  rétrécissait à 0 px dès que le fil débordait, car les items d'une colonne flex
+  rétrécissent par défaut. → `.cw-thread > * { flex-shrink: 0 }`.
+- Les classes globales `.eyebrow`, `.btn` et `.acc` changent aussi sur les pages
+  légales, login, portfolio et intake (casse normale, plus de reflet).
+- Préexistant, non traité : 12 des fichiers touchés n'étaient déjà pas au format
+  Prettier sur `main`.
+
+### Retours de Noah (2026-11-30)
+
+- [x] Sélecteur de langue d'origine restauré (drapeaux, pilule)
+- [x] Démo du hero : 280 px minimum pour le fil au repos (240 px sur mobile), max 400 px
+- [x] Grille d'architecte du hero remise
+- [x] CTA final : « JUN » en creux, la mascotte à la place du O (texte masqué « JUNO » pour les lecteurs d'écran)
+- [x] Navbar : même logo que le CTA final (« JUN » en creux, mascotte en O, rapport 0,75)
+- [x] Vérifié : 62 tests verts, build OK, 1440 et 390 px sans scroll horizontal

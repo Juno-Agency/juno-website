@@ -2,62 +2,21 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RevealDirective } from '../../directives/reveal.directive';
 import { I18nService, Lang } from '../../i18n/i18n.service';
 
-interface Word {
-  text: string;
-  em?: boolean;
-}
 interface Guarantee {
   n: string;
   title: string;
   text: string;
 }
 
-/** The headline statement, per language (word-split for the stagger; one
-    emphasised word gets the hollow-outline treatment). */
-const STATEMENTS: Record<Lang, Word[]> = {
-  fr: [
-    { text: 'Vous' },
-    { text: 'validez' },
-    { text: 'le' },
-    { text: 'design' },
-    { text: 'avant', em: true },
-    { text: 'qu’on' },
-    { text: 'développe.' },
-    { text: 'Jamais' },
-    { text: 'de' },
-    { text: 'mauvaise' },
-    { text: 'surprise.' },
-  ],
-  en: [
-    { text: 'You' },
-    { text: 'approve' },
-    { text: 'the' },
-    { text: 'design' },
-    { text: 'before', em: true },
-    { text: 'we' },
-    { text: 'build.' },
-    { text: 'Never' },
-    { text: 'a' },
-    { text: 'bad' },
-    { text: 'surprise.' },
-  ],
-  de: [
-    { text: 'Sie' },
-    { text: 'geben' },
-    { text: 'das' },
-    { text: 'Design' },
-    { text: 'frei,' },
-    { text: 'bevor', em: true },
-    { text: 'wir' },
-    { text: 'entwickeln.' },
-    { text: 'Nie' },
-    { text: 'böse' },
-    { text: 'Überraschungen.' },
-  ],
+/** The headline statement, per language. */
+const STATEMENTS: Record<Lang, string> = {
+  fr: 'Vous validez le design avant qu’on développe. Jamais de mauvaise surprise',
+  en: 'You approve the design before we build. Never a bad surprise',
+  de: 'Sie geben das Design frei, bevor wir entwickeln. Nie böse Überraschungen',
 };
 
 /**
- * The "promise" band: a large statement that staggers in word-by-word, plus
+ * The "promise" band: a large statement that fades in on scroll, plus
  * three qualitative guarantees (01/02/03). No numeric KPIs — by design.
  */
 @Component({
@@ -70,7 +29,7 @@ const STATEMENTS: Record<Lang, Word[]> = {
 export class GarantiesComponent {
   private readonly i18n = inject(I18nService);
   protected readonly tr = this.i18n.tr;
-  protected readonly words = computed<Word[]>(() => STATEMENTS[this.i18n.lang()]);
+  protected readonly statement = computed(() => STATEMENTS[this.i18n.lang()]);
 
   protected readonly guarantees: Guarantee[] = [
     {

@@ -6,7 +6,7 @@ import {
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { JunoMascot } from '../../shared/juno-mascot/juno-mascot';
+import { JunoLogo } from '../../shared/juno-logo/juno-logo';
 import { I18nService } from '../../i18n/i18n.service';
 import { LangSwitcherComponent } from '../lang-switcher/lang-switcher';
 
@@ -14,7 +14,7 @@ import { LangSwitcherComponent } from '../lang-switcher/lang-switcher';
 @Component({
   selector: 'app-nav',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, JunoMascot, LangSwitcherComponent],
+  imports: [RouterLink, JunoLogo, LangSwitcherComponent],
   templateUrl: './nav.html',
   styleUrl: './nav.scss',
 })

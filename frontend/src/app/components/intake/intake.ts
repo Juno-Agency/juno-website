@@ -35,6 +35,7 @@ import {
 } from '../../models/intake.data';
 import { DataKey } from '../../models/intake.model';
 import { JunoMascot } from '../../shared/juno-mascot/juno-mascot';
+import { JunoLogo } from '../../shared/juno-logo/juno-logo';
 import { I18nService } from '../../i18n/i18n.service';
 import { LangSwitcherComponent } from '../lang-switcher/lang-switcher';
 
@@ -123,6 +124,7 @@ const JUNO_SVG =
     GrainVignetteComponent,
     AutofocusDirective,
     JunoMascot,
+    JunoLogo,
     LangSwitcherComponent,
   ],
   templateUrl: './intake.html',

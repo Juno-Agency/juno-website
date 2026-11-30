@@ -25,28 +25,13 @@
   padding-top: 13px;
   padding-bottom: 13px;
 }
-/* Same proportions as the final CTA lockup: the mascot is 0.75× the font
-   size (the cap height), with no gap — its artboard already leaves a
-   letter's worth of space. */
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0;
 }
-.brand juno-mascot {
-  width: 24px;
-  height: 24px;
-  flex: none;
-}
-.brand .word {
-  font-family: var(--serif);
-  font-weight: 800;
+/* <juno-logo> is sized by its font-size (mascot = 0.75em) */
+.brand juno-logo {
   font-size: 32px;
-  letter-spacing: -0.045em;
-  text-transform: uppercase;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1.25px var(--cream);
 }
 .nav-right {
   display: inline-flex;
@@ -82,12 +67,8 @@
     padding-left: 16px;
     padding-right: 16px;
   }
-  .brand .word {
+  .brand juno-logo {
     font-size: 28px;
-  }
-  .brand juno-mascot {
-    width: 21px;
-    height: 21px;
   }
   .nav-right {
     gap: 14px;

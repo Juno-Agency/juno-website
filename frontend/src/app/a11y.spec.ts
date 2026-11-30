@@ -60,3 +60,34 @@ describe('carousel du portfolio', () => {
     expect(html).not.toMatch(/<h3/);
   });
 });
+
+/**
+ * Le logo (« JUN » en creux, la mascotte à la place du O) vit dans un seul
+ * composant. Une copie écrite à la main dans une page finit toujours par
+ * diverger : c'est ce qui était arrivé à /projet et aux pages légales.
+ */
+describe('logo JUNO', () => {
+  const read = (path: string) =>
+    readFileSync(resolve(process.cwd(), 'src/app', path), 'utf-8');
+
+  const places = [
+    'components/nav/nav.html',
+    'components/cta-final/cta-final.html',
+    'components/intake/intake.html',
+    'components/legal/legal.html',
+  ];
+
+  for (const place of places) {
+    it(`${place} utilise <juno-logo>, pas une copie du logo`, () => {
+      const html = read(place);
+      expect(html).toContain('<juno-logo');
+      expect(html).not.toMatch(/class="word"[^>]*>\s*JUNO?\s*</);
+    });
+  }
+
+  it('annonce « JUNO » aux lecteurs d’écran, la partie visible étant masquée', () => {
+    const ts = read('shared/juno-logo/juno-logo.ts');
+    expect(ts).toMatch(/aria-hidden="true"[^>]*>JUN</);
+    expect(ts).toContain('class="sr-only">JUNO<');
+  });
+});

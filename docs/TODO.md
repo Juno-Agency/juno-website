@@ -224,3 +224,20 @@ sections conservés. Marquee : défilement conservé (choix de Noah).
 - [x] CTA final : « JUN » en creux, la mascotte à la place du O (texte masqué « JUNO » pour les lecteurs d'écran)
 - [x] Navbar : même logo que le CTA final (« JUN » en creux, mascotte en O, rapport 0,75)
 - [x] Vérifié : 62 tests verts, build OK, 1440 et 390 px sans scroll horizontal
+
+## Composant logo partagé (2026-11-30)
+
+- [x] Test : les 4 emplacements utilisent `<juno-logo>`, plus aucun logo écrit à la main
+- [x] `shared/juno-logo/juno-logo.ts` — « JUN » en creux + mascotte en O, taille pilotée par `font-size`
+- [x] Remplacer dans nav, CTA final, `/projet` (rail), pages légales
+- [x] Vérifier : tests, build, rendu des 4 emplacements desktop + mobile
+
+### Review
+
+- `<juno-logo>` dimensionné par `font-size` (lettres 1em, mascotte 0,75em, trait
+  `max(1.25px, 0.01em)`) : un seul réglage par emplacement.
+- Mesuré avant/après : navbar 32 px / 54,8 px de large et CTA 453,6 × 246 px
+  identiques ; mascotte du CTA 226 → 225 px (0,75 em).
+- `/projet` et pages légales passent de mascotte + « JUNO » plein (20 px) au logo
+  creux, à la taille de la navbar (32 px, 28 px sous 460 px).
+- Garde-fou : `a11y.spec.ts` échoue si un emplacement réécrit le logo à la main.

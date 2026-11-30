@@ -147,6 +147,36 @@ statut, pas de lien avec les leads.
 - Reste à faire côté Atlas : créer l'utilisateur `juno-tickets` avec un rôle
   limité aux collections `tickets` et `counters`, et fournir l'URI.
 
+## Tarifs — page publique, étape du formulaire, gestion back-office (2026-10-12)
+
+### Backend
+- [x] `plans/plan.schema.ts` — Zod, `slugify`, `effectivePrice` (prix après remise)
+- [x] `models.ts` — modèle `Plan` (prix mensuel/annuel, contenu, remise) + `abonnement` figé sur le lead
+- [x] `plans/plans.routes.ts` — `GET /api/plans` public, CRUD back-office sous `requireAuth`
+- [x] `POST /api/leads` accepte `formule` + `periode`, résout la formule côté serveur
+- [x] Ligne « Abonnement » dans la notification interne
+
+### Frontend
+- [x] `/tarifs` — interrupteur Annuel/Mensuel (annuel par défaut), cartes, prix barrés, FAQ
+- [x] Étape « Abonnement » dans `/projet`, préremplie par `?formule=…&periode=…`
+- [x] Onglet back-office « Tarifs » — formules, remises, import de la grille de base
+- [x] Abonnement affiché dans le détail d'une demande
+- [x] Route prérendue + `render.yaml` + `sitemap.xml` + lien dans la nav, traductions EN/DE
+
+### Review
+- Prix lus dans le navigateur uniquement : un changement en back-office est en
+  ligne tout de suite, sans rebuild. Contrepartie : le HTML prérendu de
+  `/tarifs` ne contient pas les prix (Google les voit après exécution du JS).
+- Le prix est recalculé et figé côté serveur à l'envoi : si une formule est
+  renommée ou supprimée ensuite, la demande garde ce que le visiteur a vu.
+  Formule inconnue → la demande est rangée en « À discuter ».
+- Une remise avec une durée (« les 2 premiers mois ») ne s'applique qu'au
+  mensuel. La logique de prix existe en double (`utils/pricing.ts` et
+  `plan.schema.ts`) : les garder alignées.
+- Vérifié en navigateur (Chrome headless) : import de la grille, remise −50 %
+  sur 2 mois, `/tarifs` desktop et 390 px, parcours complet depuis « Choisir
+  Croissance » jusqu'à la demande en base.
+
 ## JUNO-03 — Open Graph, Twitter et canonical (2026-09-30)
 
 - [x] Constat reproduit en prod : aucune balise `og:*`, `twitter:*` ni `canonical`
@@ -185,6 +215,43 @@ statut, pas de lien avec les leads.
 - Le « back-office » du ticket, c'est la page de connexion : les pages connectées avaient déjà leur `<main>`.
 - Hors périmètre : la règle axe `region` (hors score Lighthouse) signale la section CTA de fin
   de page, qui reste hors `<main>` sur la landing et `/realisations`.
+
+### Ajout — tableau comparatif (2026-10-12)
+- [x] `PlanComparison` (un document, lignes groupées, cellules indexées par id de formule) + `GET`/`PUT /api/plans/comparison`
+- [x] Tableau « Comparer les formules » sur `/tarifs` : ✓ / — / texte, première colonne figée, défilement horizontal sur téléphone
+- [x] Éditeur dans l'onglet Tarifs : groupes, lignes, cellules, ordre, import du tableau de base
+- [x] Meta description de `/tarifs` (exigée par `seo.spec.ts`, arrivé avec JUNO-03)
+
+
+## Feature — abonnements payés en ligne via Stripe (2026-11-14)
+
+### Stripe (compte Juno Agency, live)
+- [x] 3 produits (`Abonnement Essentiel / Croissance / Performance`), 6 tarifs récurrents en EUR avec `lookup_key` `<slug>_<periode>`
+- [x] Coupon `LANCEMENT_CROISSANCE` (−40 %, 2 mois) + code promo `LANCEMENT`
+- [x] 6 liens de paiement (un par tarif), à envoyer à la main à un client
+
+### Backend
+- [x] `config.ts` — `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `SITE_URL`
+- [x] `billing/stripe.ts` — `ensurePrice` (le back-office reste la source des montants : tarif recréé si le prix de la formule a changé) et `ensureCoupon` (remise de la formule → coupon Stripe)
+- [x] `billing/billing.routes.ts` — `POST /api/billing/checkout` public (rate limité), `GET /api/billing/subscriptions` et `/status` sous `requireAuth`
+- [x] `webhooks/stripe.routes.ts` — `POST /api/webhooks/stripe`, signature obligatoire, resynchronise l'abonnement depuis Stripe à chaque événement
+- [x] `models.ts` — modèle `Subscription` ; `mail/subscription-mails.ts` — notification interne au premier paiement
+- [x] `render.yaml`, `backend/.env.example`
+
+### Frontend
+- [x] `/tarifs` — bouton « S’abonner » (Stripe Checkout), repli sur `/projet` tant que Stripe n'est pas configuré (503), lien « Pas encore de site ? », bandeau de retour `?abonnement=ok`, traductions EN/DE
+- [x] Back-office — onglet « Abonnements » (`/admin/abonnements`, `RenderMode.Client`)
+
+### Vérification
+- [x] `tsc` backend + frontend, tests existants, build (6 routes prérendues, pas d'`admin/abonnements`)
+- [x] Endpoints testés en local sans base ni clé : 503 non configuré, 400 données invalides, 401 back-office, signature du webhook acceptée / refusée
+- [ ] Parcours complet avec une clé de test : paiement Checkout → webhook → ligne dans le back-office → mail interne
+- [ ] Rendu du bouton et de l'onglet dans le navigateur
+
+### Review
+- Une remise sans nombre de mois devient un coupon `forever` : c'est ce que la page affiche (prix remisé sans « puis … »). À revoir si une remise de ce type est publiée un jour.
+- Changer un prix dans le back-office crée un nouveau tarif Stripe au prochain paiement ; l'ancien reste actif pour les abonnés existants et les liens de paiement, qui ne suivent donc pas le changement.
+- À faire côté dashboards : variables sur Render, endpoint de webhook dans Stripe (`https://agency-juno.com/api/webhooks/stripe`, événements `checkout.session.completed` et `customer.subscription.created|updated|deleted`).
 
 ## Landing — passe unslop, mode polish (2026-11-26)
 

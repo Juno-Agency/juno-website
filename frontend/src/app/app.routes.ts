@@ -36,6 +36,17 @@ export const routes: Routes = [
       import('./components/portfolio/portfolio').then((m) => m.PortfolioComponent),
   },
   {
+    path: 'tarifs',
+    title: 'JUNO — Tarifs et formules d’accompagnement',
+    data: {
+      description:
+        'Les formules JUNO après la mise en ligne : hébergement, maintenance et référencement de votre site, en mensuel ou en annuel.',
+    },
+    canActivate: [backofficeHostGuard],
+    loadComponent: () =>
+      import('./components/pricing/pricing').then((m) => m.PricingComponent),
+  },
+  {
     path: 'mentions-legales',
     title: 'JUNO — Mentions légales',
     data: {
@@ -89,6 +100,22 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./components/admin-tickets/admin-tickets').then(
             (m) => m.AdminTicketsComponent,
+          ),
+      },
+      {
+        path: 'tarifs',
+        title: 'JUNO — Tarifs',
+        loadComponent: () =>
+          import('./components/admin-pricing/admin-pricing').then(
+            (m) => m.AdminPricingComponent,
+          ),
+      },
+      {
+        path: 'abonnements',
+        title: 'JUNO — Abonnements',
+        loadComponent: () =>
+          import('./components/admin-subscriptions/admin-subscriptions').then(
+            (m) => m.AdminSubscriptionsComponent,
           ),
       },
       {

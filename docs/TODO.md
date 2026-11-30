@@ -334,11 +334,11 @@ Branche `style/pages-unslop`, partie de `style/landing-unslop` (elle a besoin de
 | `/admin/*` | 7 composants | ~2 400 l | capitales espacées, flous, pastilles (outil interne) |
 
 ### Lot 1 — `/tarifs`
-- [ ] `.kicker` : casse normale, mono 13 px, tirets conservés
-- [ ] Titre sans point final (fr / en / de)
-- [ ] Badge, en-têtes de groupe du comparatif, « bientôt » : casse normale, mono 13 px
-- [ ] `.promo-chip`, `.soon` : rayon 4 px
-- [ ] Squelette de chargement : pulsation **conservée** (c'est un état de chargement, pas un ornement)
+- [x] `.kicker` : casse normale, mono 13 px, tirets conservés
+- [x] Titre sans point final (fr / en / de)
+- [x] Badge, en-têtes de groupe du comparatif, « bientôt » : casse normale, mono 13 px
+- [x] `.promo-chip`, `.soon` : rayon 4 px
+- [x] Squelette de chargement : pulsation **conservée** (c'est un état de chargement, pas un ornement)
 
 ### Lot 2 — `/realisations`
 - [ ] `.kicker` (tirets conservés), `.link` et libellés du carrousel / de la fiche en casse normale

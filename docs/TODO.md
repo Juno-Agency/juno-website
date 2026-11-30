@@ -308,3 +308,63 @@ sections conservés. Marquee : défilement conservé (choix de Noah).
 - `/projet` et pages légales passent de mascotte + « JUNO » plein (20 px) au logo
   creux, à la taille de la navbar (32 px, 28 px sous 460 px).
 - Garde-fou : `a11y.spec.ts` échoue si un emplacement réécrit le logo à la main.
+
+## Pages — passe unslop alignée sur la landing (2026-11-30) — PLAN
+
+Référence : la passe de la landing (PR #11). Mêmes règles, mêmes tokens :
+`--ease`, `.eyebrow` (mono 13 px, casse normale), rayon 4 px, pas de point final
+dans les titres, hover par changement de surface (pas de lévitation), aucune
+boucle infinie décorative, tailles sur la grille de 4 px (fini les 10,5 / 11,5 /
+12,5 / 13,5 px).
+Règle : les retraits de slop objectif passent en lot ; chaque élément d'identité
+est nommé et validé un par un (voir LESSONS.md).
+
+Branche `style/pages-unslop`, partie de `style/landing-unslop` (elle a besoin de
+`--ease` et du nouveau `.eyebrow`). Un commit par page.
+
+### Inventaire
+
+| Route | Composant | Taille scss | Signaux relevés |
+|---|---|---|---|
+| `/tarifs` | `pricing` | 507 l | kicker en capitales espacées 0,22em, titre avec point final, badge, en-têtes de groupe et « bientôt » en capitales, pastilles 999 px |
+| `/realisations` | `portfolio` + `carousel` + `detail` | 133 + 329 + 297 l | kicker 0,22em, 7 libellés en capitales espacées, halo derrière la carte, lévitation au survol (-6 px), flou sur les étiquettes |
+| `/mentions-legales`, `/confidentialite` | `legal` | 128 l | liens de pied en capitales |
+| `/projet` | `intake` | 1486 l | 7 libellés en capitales, 6 boucles infinies (barre de progression, bouton aperçu, pastille, étape active, squelette), reflet au survol du bouton, lueur de la barre, 2 lévitations, `transition: all` |
+| `/admin/login` | `login` | 142 l | halo radial, carte en verre (flou 16 px, rayon 20 px), libellé en capitales |
+| `/admin/*` | 7 composants | ~2 400 l | capitales espacées, flous, pastilles (outil interne) |
+
+### Lot 1 — `/tarifs`
+- [ ] `.kicker` : casse normale, mono 13 px, tirets conservés
+- [ ] Titre sans point final (fr / en / de)
+- [ ] Badge, en-têtes de groupe du comparatif, « bientôt » : casse normale, mono 13 px
+- [ ] `.promo-chip`, `.soon` : rayon 4 px
+- [ ] Squelette de chargement : pulsation **conservée** (c'est un état de chargement, pas un ornement)
+
+### Lot 2 — `/realisations`
+- [ ] `.kicker` (tirets conservés), `.link` et libellés du carrousel / de la fiche en casse normale
+- [ ] Halo `.glow` derrière la carte de face retiré (même traitement que la démo du hero)
+- [ ] Survol des cartes : changement de surface, plus de translateY(-6 px)
+- [ ] Transitions sur `var(--ease)`
+
+### Lot 3 — pages légales
+- [ ] `.lnav` en casse normale, mono 13 px
+
+### Lot 4 — `/projet` (page de conversion, la plus lourde)
+- [ ] Libellés `qsec`, `rg-h`, `redit`, bouton aperçu : casse normale
+- [ ] Barre de progression : reflet en boucle et lueur retirés, le remplissage reste animé
+- [ ] Bouton aperçu « mis à jour » : pastille fixe au lieu de deux pulsations infinies
+- [ ] Étape active du rail : plus de pulsation, état marqué par le contraste
+- [ ] Bouton « Continuer » : reflet au survol retiré, `scale(0.98)` à l'appui comme `.btn`
+- [ ] 2 lévitations au survol → changement de surface ; `transition: all` → propriétés nommées
+- [ ] Squelette de maquette : reflet de chargement **conservé**
+
+### Éléments d'identité — tranchés par Noah (2026-11-30)
+- Grille d'architecte carrée derrière `/projet` : **gardée**
+- Tirets de part et d'autre du kicker (`/tarifs`, `/realisations`) : **gardés**
+- Onde de la coche de confirmation à la fin de `/projet` : **gardée**
+- Périmètre : **pages publiques seulement**, login et back-office hors passe
+
+### Vérification (par lot)
+- [ ] Captures avant / après en 1440 et 390 px, sans scroll horizontal
+- [ ] `npm test` et `ng build` verts, budgets respectés
+- [ ] Avant / après Linky mis à jour si Noah le souhaite

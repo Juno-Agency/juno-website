@@ -46,6 +46,7 @@ import { PlanService } from '../../services/plan.service';
 import { annualSaving, formatEuros, planPrice } from '../../utils/pricing';
 import { PeriodSwitchComponent } from '../../shared/period-switch/period-switch';
 import { JunoMascot } from '../../shared/juno-mascot/juno-mascot';
+import { JunoLogo } from '../../shared/juno-logo/juno-logo';
 import { I18nService } from '../../i18n/i18n.service';
 import { LangSwitcherComponent } from '../lang-switcher/lang-switcher';
 
@@ -134,6 +135,7 @@ const JUNO_SVG =
     GrainVignetteComponent,
     AutofocusDirective,
     JunoMascot,
+    JunoLogo,
     LangSwitcherComponent,
     PeriodSwitchComponent,
   ],

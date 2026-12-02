@@ -1,17 +1,6 @@
 <div class="promise">
   <div class="promise-in">
-    <p class="statement" appReveal>
-      @for (w of words(); track $index) {
-        <span class="w" [style.transitionDelay]="$index * 0.045 + 's'">
-          @if (w.em) {
-            <em>{{ w.text }}</em>
-          } @else {
-            {{ w.text }}
-          }
-        </span>
-        {{ ' ' }}
-      }
-    </p>
+    <p class="statement r" appReveal>{{ statement() }}</p>
     <div class="guarantees">
       @for (g of guarantees; track g.n) {
         <div class="grow">

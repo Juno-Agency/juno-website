@@ -213,3 +213,34 @@ qui répète le titre affiché à côté prend `alt=""`, sinon le titre est lu d
 `/realisations` sortait à 100 parce que le carousel n'était pas rendu, pas parce qu'il était
 bon. Un petit serveur (`/api/portfolio` simulé devant le site) a permis de voir le défaut
 puis la correction.
+
+## Design — un ornement de marque ne se retire pas dans un lot validé d'un bloc
+
+**2026-11-30 — passe unslop de la landing.** La direction proposée à Noah tenait
+en une phrase (« contour réservé à “dessiné”, plus d'effets en boucle… ») et a été
+validée d'un bloc. Derrière, elle retirait aussi trois éléments d'identité que la
+phrase ne nommait pas : les drapeaux du sélecteur de langue, la grille
+d'architecte du hero et le « JUNO » creux du CTA final. Noah a demandé de remettre
+les trois après avoir vu l'avant/après. La démo du hero avait aussi été réduite à
+son contenu brut, alors qu'il voulait une taille intermédiaire.
+
+**Règle** — en mode polish, les retraits se trient en deux catégories. Le slop
+objectif (boucles, halos, capitales espacées, points finaux) peut passer en lot.
+Tout élément qui porte l'identité du site (grille, drapeaux, mot-logo, texture,
+proportions d'un bloc phare) se propose **un par un**, nommé dans la question, avec
+l'option de le garder. Pour un redimensionnement, proposer une valeur
+intermédiaire plutôt que de passer directement d'un extrême à l'autre.
+
+## GitHub Actions — une PR ouverte en conflit ne déclenche aucun workflow `pull_request`
+
+**2026-11-30 — PR #11, notification Discord manquante.** La PR a été ouverte alors
+que `main` avait avancé (conflit sur `docs/TODO.md`). Aucune exécution de
+`discord-pr.yml` n'existait : GitHub ne lance pas les workflows `pull_request`
+tant qu'il ne peut pas calculer le commit de fusion. L'événement `opened` est
+perdu sans erreur, et la résolution du conflit ne le rattrape pas (c'est un
+`synchronize`, que le workflow n'écoute pas).
+
+**Règle** — avant `gh pr create`, `git fetch` puis fusionner `origin/main` dans la
+branche et vérifier qu'il n'y a pas de conflit. Une PR déjà ouverte en conflit
+se rattrape en la fermant puis en la rouvrant, mais **chaque** étape notifie :
+Discord reçoit « PR fermée sans merge » puis « PR rouverte ». Prévenir avant.

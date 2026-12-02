@@ -84,8 +84,7 @@ export const TRANSLATIONS: Record<Exclude<Lang, 'fr'>, Record<string, string>> =
     'On met en ligne': 'We go live',
     'On développe, on héberge, on déploie. Clé en main.':
       'We build, host and deploy. Turnkey.',
-    'Quatre étapes. Vous gardez la main <em class="acc">à chaque fois</em>.':
-      'Four steps. You stay in control <em class="acc">every step</em>.',
+    'Quatre étapes. Vous gardez la main à chaque fois': 'Four steps. You stay in control every step',
 
     /* ---- garanties ---- */
     'Vous validez d’abord': 'You approve first',
@@ -99,7 +98,6 @@ export const TRANSLATIONS: Record<Exclude<Lang, 'fr'>, Record<string, string>> =
       'Design, development, hosting, launch — turnkey.',
 
     /* ---- cta final ---- */
-    'Prêt à commencer ?': 'Ready to start?',
     'Prêt à voir votre site avant même de le commander ?':
       'Ready to see your site before you even order it?',
     '© 2026 JUNO — Agence web': '© 2026 JUNO — Web studio',
@@ -544,8 +542,8 @@ export const TRANSLATIONS: Record<Exclude<Lang, 'fr'>, Record<string, string>> =
     'On met en ligne': 'Wir gehen online',
     'On développe, on héberge, on déploie. Clé en main.':
       'Wir entwickeln, hosten und veröffentlichen. Schlüsselfertig.',
-    'Quatre étapes. Vous gardez la main <em class="acc">à chaque fois</em>.':
-      'Vier Schritte. Sie behalten <em class="acc">jederzeit</em> die Kontrolle.',
+    'Quatre étapes. Vous gardez la main à chaque fois':
+      'Vier Schritte. Sie behalten jederzeit die Kontrolle',
 
     /* ---- garanties ---- */
     'Vous validez d’abord': 'Sie geben zuerst frei',
@@ -559,7 +557,6 @@ export const TRANSLATIONS: Record<Exclude<Lang, 'fr'>, Record<string, string>> =
       'Design, Entwicklung, Hosting, Veröffentlichung — schlüsselfertig.',
 
     /* ---- cta final ---- */
-    'Prêt à commencer ?': 'Bereit loszulegen?',
     'Prêt à voir votre site avant même de le commander ?':
       'Bereit, Ihre Website zu sehen, bevor Sie sie überhaupt bestellen?',
     '© 2026 JUNO — Agence web': '© 2026 JUNO — Webstudio',

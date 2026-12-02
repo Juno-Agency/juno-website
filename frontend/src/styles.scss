@@ -27,6 +27,8 @@
   --hl-lh: 0.9;
   --gutter: clamp(20px, 5vw, 76px);
   --maxw: 1320px;
+  /* one easing curve for every transition */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
@@ -92,18 +94,15 @@ button {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background:
-    radial-gradient(60% 55% at 50% 0%, rgba(252, 252, 251, 0.06), transparent 70%),
-    radial-gradient(120% 90% at 50% 100%, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
+  background: radial-gradient(120% 90% at 50% 100%, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
 }
 
 /* ---- Typo primitives ---- */
 .eyebrow {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 400;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--muted);
   display: inline-flex;
   align-items: center;
@@ -118,12 +117,16 @@ button {
 em {
   font-style: italic;
 }
-/* Emphasis in big display headings → hollow outline stroke (monochrome). */
+/* Signature: one word drawn as an outline — the sketch before the build.
+   The stroke is painted under a fill in the page colour, so only its outer
+   half shows: the overlapping contours of the variable font stay hidden.
+   Use it on a single word per page, over the plain --bg. */
 .acc {
-  color: transparent;
+  color: var(--bg);
   font-style: normal;
-  -webkit-text-stroke: 1.4px var(--cream);
-  text-stroke: 1.4px var(--cream);
+  letter-spacing: -0.005em;
+  -webkit-text-stroke: 3.2px var(--cream);
+  paint-order: stroke fill;
 }
 
 /* ---- Buttons ---- */
@@ -134,12 +137,14 @@ em {
   gap: 10px;
   font-weight: 500;
   font-size: 15px;
-  padding: 15px 26px;
-  border-radius: 3px;
+  padding: 16px 24px;
+  border-radius: 4px;
   border: 1px solid transparent;
-  overflow: hidden;
-  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.3, 1), background 0.25s, border-color 0.25s,
-    color 0.25s;
+  transition: transform 0.16s var(--ease), background-color 0.16s var(--ease),
+    border-color 0.16s var(--ease), color 0.16s var(--ease);
+}
+.btn:active {
+  transform: scale(0.98);
 }
 .btn .lab,
 .btn .arr {
@@ -147,7 +152,7 @@ em {
   z-index: 1;
 }
 .btn .arr {
-  transition: transform 0.28s;
+  transition: transform 0.16s var(--ease);
 }
 .btn:hover .arr {
   transform: translateX(4px);
@@ -156,20 +161,8 @@ em {
   background: var(--accent);
   color: var(--on-accent);
 }
-.btn-primary::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: linear-gradient(110deg, transparent 20%, rgba(20, 20, 20, 0.18) 50%, transparent 80%);
-  transform: translateX(-120%);
-}
 .btn-primary:hover {
-  transform: translateY(-2px);
-}
-.btn-primary:hover::after {
-  transform: translateX(120%);
-  transition: transform 0.8s ease;
+  background: var(--accent-soft);
 }
 .btn-ghost {
   border-color: var(--line);
@@ -180,7 +173,7 @@ em {
   background: rgba(252, 252, 251, 0.06);
 }
 .btn-lg {
-  padding: 17px 30px;
+  padding: 16px 28px;
   font-size: 16px;
 }
 :focus-visible {
@@ -191,18 +184,18 @@ em {
 /* ---- Reveal helpers (toggled by appReveal directive) ---- */
 .r {
   opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(12px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
 }
 .r.in {
   opacity: 1;
   transform: none;
 }
-.r.d1 { transition-delay: 0.08s; }
-.r.d2 { transition-delay: 0.16s; }
-.r.d3 { transition-delay: 0.24s; }
-.r.d4 { transition-delay: 0.32s; }
-.r.d5 { transition-delay: 0.4s; }
+.r.d1 { transition-delay: 0.05s; }
+.r.d2 { transition-delay: 0.1s; }
+.r.d3 { transition-delay: 0.15s; }
+.r.d4 { transition-delay: 0.2s; }
+.r.d5 { transition-delay: 0.25s; }
 
 /* The Juno mascot lives in the <juno-mascot> component: its body, gaze and
    blink are driven per-frame there rather than by keyframes here. */

@@ -24,22 +24,6 @@
   letter-spacing: -0.03em;
   margin: 0;
 }
-.statement .w {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.6s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.statement.in .w {
-  opacity: 1;
-  transform: none;
-}
-.statement em {
-  font-style: normal;
-  color: transparent;
-  -webkit-text-stroke: 1.4px #141414;
-  text-stroke: 1.4px #141414;
-}
 
 .guarantees {
   display: flex;
@@ -47,7 +31,7 @@
 }
 .grow {
   display: flex;
-  gap: 18px;
+  gap: 16px;
   padding: 24px 0;
   border-top: 1px solid rgba(20, 20, 20, 0.16);
 }
@@ -59,21 +43,20 @@
   font-family: var(--mono);
   font-size: 12px;
   color: #4a4a47;
-  letter-spacing: 0.08em;
-  padding-top: 5px;
+  font-variant-numeric: tabular-nums;
+  padding-top: 4px;
   flex: 0 0 auto;
 }
 .grow .gt h4 {
   font-family: var(--serif);
   font-weight: 700;
   font-size: 20px;
-  margin: 0 0 6px;
-  line-height: 1.08;
-  letter-spacing: -0.01em;
+  margin: 0 0 8px;
+  line-height: 1.1;
 }
 .grow .gt p {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 15px;
   color: #4a4a47;
   line-height: 1.55;
 }

@@ -107,18 +107,15 @@
 .rail-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
 }
-.rail-brand juno-mascot {
-  width: 28px;
-  height: 28px;
+/* <juno-logo> is sized by its font-size (mascot = 0.75em) — same as the navbar */
+.rail-brand juno-logo {
+  font-size: 32px;
 }
-.rail-brand .word {
-  font-family: var(--serif);
-  font-weight: 800;
-  font-size: 20px;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
+@media (max-width: 460px) {
+  .rail-brand juno-logo {
+    font-size: 28px;
+  }
 }
 .rail-steps {
   display: flex;

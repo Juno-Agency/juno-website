@@ -6,10 +6,10 @@
   display: grid;
   grid-template-columns: 1.06fr 0.94fr;
   align-items: center;
-  gap: clamp(30px, 5vw, 72px);
+  gap: clamp(32px, 5vw, 72px);
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 150px var(--gutter) 70px;
+  padding: 148px var(--gutter) 72px;
 }
 /* architect grid, fading toward the fold */
 .hero::before {
@@ -34,7 +34,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 30px;
+  gap: 32px;
 }
 .hl {
   font-family: var(--serif);
@@ -58,12 +58,6 @@
 .hl.in .line:nth-child(2) > span { transition-delay: 0.28s; }
 .hl.in .line:nth-child(3) > span { transition-delay: 0.41s; }
 .hl.in .line > span { transform: none; }
-.hl .acc {
-  -webkit-text-stroke: 1.6px var(--cream);
-  text-stroke: 1.6px var(--cream);
-  color: transparent;
-  font-style: normal;
-}
 .lede {
   font-size: clamp(18px, 1.5vw, 21px);
   color: var(--muted);
@@ -72,18 +66,16 @@
 }
 .cta-row {
   display: flex;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
   align-items: center;
 }
 .ticks {
   display: flex;
-  gap: 26px;
+  gap: 24px;
   flex-wrap: wrap;
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 13px;
   color: var(--muted);
 }
 .ticks .tk {
@@ -100,34 +92,20 @@
   border-radius: 1px;
 }
 
-/* ===== HERO CHAT (dark glass) ===== */
+/* ===== HERO CHAT =====
+   The stage keeps a fixed height so the page never moves; the window is
+   anchored to its top and grows downward with the conversation, instead of
+   showing an empty thread above the first messages. */
 .atelier {
   position: relative;
   z-index: 1;
-  height: 560px;
+  align-self: start;
+  height: 600px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-}
-.glow {
-  position: absolute;
-  /* Cap to the viewport so the soft halo (which also scales to 1.1) can
-     never spill past the screen edge and force a horizontal scroll. */
-  width: min(520px, 82vw);
-  height: min(520px, 82vw);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(252, 252, 251, 0.14), transparent 64%);
-  filter: blur(12px);
-  z-index: 0;
-  animation: hc-glow 7s ease-in-out infinite;
-}
-@keyframes hc-glow {
-  0%, 100% { transform: scale(1); opacity: 0.8; }
-  50% { transform: scale(1.1); opacity: 1; }
-}
-@keyframes hc-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
+  /* lines the window's top up with the headline (eyebrow + gap above it) */
+  padding-top: 56px;
 }
 
 .chatw {
@@ -135,14 +113,11 @@
   z-index: 1;
   width: 100%;
   max-width: 432px;
-  background: rgba(252, 252, 251, 0.035);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: var(--bg2);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(252, 252, 251, 0.06);
-  animation: hc-float 8s ease-in-out infinite;
+  box-shadow: 0 48px 96px -40px rgba(0, 0, 0, 0.9);
 }
 /* crop-mark corners — the "atelier / drawing board" cue */
 .chatw::before,
@@ -169,10 +144,9 @@
 .cw-head {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 14px 16px;
+  gap: 12px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--line2);
-  background: rgba(252, 252, 251, 0.03);
 }
 .cw-head juno-mascot {
   width: 38px;
@@ -191,7 +165,7 @@
   letter-spacing: 0.02em;
 }
 .cw-who span {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
   display: flex;
   align-items: center;
@@ -209,13 +183,20 @@
   padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  height: 400px;
+  gap: 8px;
+  /* Room above the first messages at rest (between the old fixed 400px and
+     the bare content), up to 400px once the conversation fills in. */
+  min-height: 280px;
+  max-height: 400px;
   overflow-y: auto;
   overflow-x: hidden;
   justify-content: flex-end;
   scrollbar-width: thin;
 }
+/* Items keep their own height: once the thread is full, older messages leave
+   through the top instead of the flex column squeezing the newest ones (the
+   mockup card, being overflow:hidden, used to collapse to a 0px line). */
+.cw-thread > * { flex-shrink: 0; }
 .cw-thread::-webkit-scrollbar { width: 5px; }
 .cw-thread::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
 .cw-msg {
@@ -272,7 +253,7 @@
 }
 .cw-replies {
   display: flex;
-  gap: 7px;
+  gap: 8px;
   flex-wrap: wrap;
   align-self: flex-start;
   opacity: 0;
@@ -282,45 +263,36 @@
   border: 1px solid var(--line);
   color: var(--cream);
   background: transparent;
-  border-radius: 100px;
-  padding: 7px 14px;
-  font-size: 12.5px;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 13px;
   font-weight: 500;
   font-family: var(--sans);
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
-  animation: hc-hint 2.2s ease-in-out infinite;
+  transition: background-color 0.16s var(--ease), color 0.16s var(--ease),
+    border-color 0.16s var(--ease);
 }
 .cw-replies button:hover {
   background: var(--cream);
   color: var(--on-accent);
   border-color: var(--cream);
-  animation: none;
 }
-@keyframes hc-hint {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(252, 252, 251, 0.18); }
-  50% { box-shadow: 0 0 0 4px rgba(252, 252, 251, 0); }
+.cw-replies button:active {
+  transform: scale(0.98);
 }
-@keyframes hc-shake {
-  0%, 100% { transform: translateX(0) rotate(0); }
-  12% { transform: translateX(-5px) rotate(-2.5deg); }
-  28% { transform: translateX(5px) rotate(2.5deg); }
-  44% { transform: translateX(-4px) rotate(-1.5deg); }
-  60% { transform: translateX(4px) rotate(1.5deg); }
-  76% { transform: translateX(-2px); }
-  88% { transform: translateX(2px); }
-}
+/* Every ~16 s without a click, the choices light up briefly to show the
+   demo is interactive: a surface step, no movement. */
 .cw-replies.nudge button {
-  animation: hc-shake 0.6s ease both;
   border-color: var(--muted);
+  background: rgba(252, 252, 251, 0.06);
 }
-.cw-replies.nudge button:nth-child(2) { animation-delay: 0.09s; }
-.cw-replies.nudge button:nth-child(3) { animation-delay: 0.18s; }
+.cw-replies.nudge button:nth-child(2) { transition-delay: 0.05s; }
+.cw-replies.nudge button:nth-child(3) { transition-delay: 0.1s; }
 .cw-gen {
   align-self: stretch;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 4px;
   overflow: hidden;
-  background: var(--bg2);
+  background: var(--bg);
   opacity: 0;
   animation: hc-pop 0.5s forwards;
   box-shadow: 0 16px 34px -22px rgba(0, 0, 0, 0.8);
@@ -329,28 +301,25 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 9px 12px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--line2);
-  background: rgba(252, 252, 251, 0.03);
 }
 .cwg-top i {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--faint);
 }
 .cwg-top .u {
-  margin-left: 7px;
+  margin-left: 8px;
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 11px;
   color: var(--muted);
 }
 .cwg-top .tag {
   margin-left: auto;
   font-family: var(--mono);
-  font-size: 8.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 11px;
   color: var(--muted);
 }
 .cwg-top .tag.ready { color: var(--cream); }
@@ -380,7 +349,7 @@
   border-radius: 3px;
   background: rgba(252, 252, 251, 0.14);
 }
-.cwg-row { display: flex; gap: 7px; }
+.cwg-row { display: flex; gap: 8px; }
 .cwg-row span {
   flex: 1;
   height: 32px;
@@ -410,15 +379,16 @@
   background: var(--cream);
   color: var(--on-accent);
   border: none;
-  border-radius: 3px;
-  padding: 11px;
-  font-weight: 600;
-  font-size: 13.5px;
+  border-radius: 4px;
+  padding: 12px;
+  font-weight: 500;
+  font-size: 14px;
   font-family: var(--sans);
   cursor: pointer;
-  transition: transform 0.2s;
+  transition: background-color 0.16s var(--ease), transform 0.16s var(--ease);
 }
-.cw-cta a:hover { transform: translateY(-1px); }
+.cw-cta a:hover { background: var(--accent-soft); }
+.cw-cta a:active { transform: scale(0.98); }
 
 @media (max-width: 900px) {
   .hero {
@@ -430,16 +400,17 @@
   .atelier {
     order: 2;
     height: 480px;
+    padding-top: 0;
   }
 }
 
 @media (max-width: 560px) {
   .hero {
     padding-top: 116px;
-    gap: 46px;
+    gap: 48px;
   }
   .hero-left {
-    gap: 26px;
+    gap: 24px;
   }
   /* keep the display heading from crowding the screen edges */
   .hl {
@@ -464,12 +435,14 @@
     max-width: 100%;
   }
   .cw-thread {
-    height: 340px;
+    min-height: 240px;
+    max-height: 340px;
   }
 }
 
 @media (max-width: 360px) {
   .cw-thread {
-    height: 300px;
+    min-height: 220px;
+    max-height: 300px;
   }
 }

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { GrainVignetteComponent } from '../grain-vignette/grain-vignette';
 import { LEGAL_DOCS, LegalDoc } from '../../models/legal.data';
-import { JunoMascot } from '../../shared/juno-mascot/juno-mascot';
+import { JunoLogo } from '../../shared/juno-logo/juno-logo';
 import { I18nService } from '../../i18n/i18n.service';
 import { LangSwitcherComponent } from '../lang-switcher/lang-switcher';
 
@@ -10,7 +10,7 @@ import { LangSwitcherComponent } from '../lang-switcher/lang-switcher';
 @Component({
   selector: 'app-legal',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, GrainVignetteComponent, JunoMascot, LangSwitcherComponent],
+  imports: [RouterLink, GrainVignetteComponent, JunoLogo, LangSwitcherComponent],
   templateUrl: './legal.html',
   styleUrl: './legal.scss',
 })

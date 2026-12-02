@@ -23,17 +23,17 @@ const HEADLINES: Record<Lang, HlSeg[][]> = {
   fr: [
     [{ t: 'Votre site,' }],
     [{ t: 'dessiné', acc: true }, { t: ' en' }],
-    [{ t: 'quelques minutes.' }],
+    [{ t: 'quelques minutes' }],
   ],
   en: [
     [{ t: 'Your website,' }],
     [{ t: 'designed', acc: true }, { t: ' in' }],
-    [{ t: 'minutes flat.' }],
+    [{ t: 'minutes flat' }],
   ],
   de: [
     [{ t: 'Ihre Website,' }],
     [{ t: 'in Minuten' }],
-    [{ t: 'gestaltet', acc: true }, { t: '.' }],
+    [{ t: 'gestaltet', acc: true }],
   ],
 };
 
@@ -96,8 +96,6 @@ export class HeroChatComponent implements AfterViewInit, OnDestroy {
 
   protected readonly heroIn = signal(false);
   protected readonly items = signal<ChatItem[]>([]);
-  protected readonly parallax = signal('');
-  protected readonly magnet = signal('');
 
   protected readonly sectorKeys = Object.keys(SECTORS);
   protected sectorLabel(key: string): string {
@@ -129,28 +127,6 @@ export class HeroChatComponent implements AfterViewInit, OnDestroy {
     for (const t of this.timers) clearTimeout(t);
     this.timers.clear();
     if (this.nudgeTimer) clearTimeout(this.nudgeTimer);
-  }
-
-  /* ---------- parallax + magnetic (pointer-driven) ---------- */
-  onParallax(e: PointerEvent, stage: HTMLElement): void {
-    if (this.rm) return;
-    const r = stage.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    this.parallax.set(`translate(${x * 16}px, ${y * 16}px)`);
-  }
-  resetParallax(): void {
-    this.parallax.set('');
-  }
-  onMagnet(e: PointerEvent, btn: HTMLElement): void {
-    if (this.rm) return;
-    const r = btn.getBoundingClientRect();
-    const x = e.clientX - r.left - r.width / 2;
-    const y = e.clientY - r.top - r.height / 2;
-    this.magnet.set(`translate(${x * 0.18}px, ${y * 0.28}px)`);
-  }
-  resetMagnet(): void {
-    this.magnet.set('');
   }
 
   /* ---------- chat engine ---------- */

@@ -289,7 +289,7 @@ export const TRANSLATIONS: Record<Exclude<Lang, 'fr'>, Record<string, string>> =
 
     /* ---- intake · live preview ---- */
     'Votre maquette se prépare…': 'Your mockup is on its way…',
-    'Juno dessine en direct': 'Juno drawing live',
+    'JUNO dessine en direct': 'JUNO drawing live',
     Découvrir: 'Discover',
     'Vos couleurs': 'Your colours',
     'Un aperçu indicatif — la vraie maquette, on la dessine à la main après votre brief.':
@@ -312,7 +312,7 @@ export const TRANSLATIONS: Record<Exclude<Lang, 'fr'>, Record<string, string>> =
     'Espace client': 'Client area',
 
     /* ---- tarifs ---- */
-    'Après la mise en ligne, on reste là.': 'After launch, we stay with you.',
+    'Après la mise en ligne, on reste là': 'After launch, we stay with you',
     'Votre site est créé sur devis. Ensuite, une formule simple pour qu’il reste en ligne, à jour et visible sur Google.':
       'Your website is built on a quote. After that, one simple plan keeps it online, up to date and visible on Google.',
     Facturation: 'Billing',
@@ -748,7 +748,7 @@ export const TRANSLATIONS: Record<Exclude<Lang, 'fr'>, Record<string, string>> =
 
     /* ---- intake · live preview ---- */
     'Votre maquette se prépare…': 'Ihr Entwurf entsteht…',
-    'Juno dessine en direct': 'Juno gestaltet live',
+    'JUNO dessine en direct': 'JUNO gestaltet live',
     Découvrir: 'Entdecken',
     'Vos couleurs': 'Ihre Farben',
     'Un aperçu indicatif — la vraie maquette, on la dessine à la main après votre brief.':
@@ -771,7 +771,7 @@ export const TRANSLATIONS: Record<Exclude<Lang, 'fr'>, Record<string, string>> =
     'Espace client': 'Kundenbereich',
 
     /* ---- tarifs ---- */
-    'Après la mise en ligne, on reste là.': 'Nach dem Launch bleiben wir an Ihrer Seite.',
+    'Après la mise en ligne, on reste là': 'Nach dem Launch bleiben wir an Ihrer Seite',
     'Votre site est créé sur devis. Ensuite, une formule simple pour qu’il reste en ligne, à jour et visible sur Google.':
       'Ihre Website entsteht auf Angebot. Danach hält ein einfaches Paket sie online, aktuell und sichtbar auf Google.',
     Facturation: 'Abrechnung',
